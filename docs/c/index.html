@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PAC Lanches Caderno de Apresentação</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--graf:#2c2f34;--graf2:#3a3e44;--am:#ffcf1a;--pink:#c9338f;--azul:#2f8fd0;--branco:#fbfaf7;--barro:#a84b2a;--ink:#1f2125;--rail:56px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-bottom:var(--rail)}
+body{margin:0;background:var(--graf);color:#fff;font:17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--rail)}
+h1,h2,h3{font-family:Unbounded,"Arial Rounded MT Bold","Segoe UI",sans-serif;font-weight:500;line-height:1.14;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.65rem,3.1vw,2.7rem)}p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,20px)}.in{max-width:1240px;margin:0 auto}
+.lead{font-size:1.15rem;max-width:58ch;margin-top:16px}
+.am{background:var(--am);color:var(--ink)}.cl{background:var(--branco);color:var(--ink)}.ba{background:var(--barro)}
+/* capa */
+#capa{position:relative;height:calc(100svh - var(--rail));min-height:520px;overflow:hidden;background:#111}
+#capa>img,#capa>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#capa>div{position:absolute;left:0;right:0;bottom:0;padding:120px max(5vw,20px) clamp(24px,4vw,52px);background:linear-gradient(#0000,#15171aee 62%)}
+#capa h1{font-size:clamp(2.1rem,5.6vw,4.4rem);max-width:15ch}#capa p{margin-top:12px;font-size:1.12rem;max-width:52ch}
+.bt{display:inline-flex;align-items:center;gap:10px;min-height:48px;border:0;border-radius:40px;background:var(--am);color:var(--ink);font-weight:700;padding:10px 24px;margin-top:20px}
+/* cena */
+.cena{position:relative;background:var(--g);color:var(--t);min-height:calc(100svh - var(--rail))}
+.cena{--w:min(410px,33vw)}.palco{position:absolute;inset:0 0 0 var(--w);overflow:hidden;background:#17191c}.cena.d .palco{inset:0 var(--w) 0 0}
+.palco img,.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.palco video{transition:opacity 1.1s}.palco video.fim{opacity:0}
+.ctl{position:absolute;display:flex;gap:8px;flex-wrap:wrap;bottom:20px;z-index:2}
+.ctl button{min-height:44px;border:0;border-radius:40px;background:#1d1f23e6;color:#fff;padding:8px 18px;font-weight:700;font-size:.95rem}.ctl .gente{background:var(--am);color:var(--ink)}
+.txt{position:relative;z-index:1;width:var(--w);min-height:calc(100svh - var(--rail));background:var(--g);padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.cena.d .txt{margin-left:auto}.ctl{left:20px}
+.txt h2{font-size:clamp(1.4rem,2vw,1.85rem)}
+.txt ul{list-style:none;margin:0;padding:0}.txt li{padding:7px 0 7px 22px;position:relative;border-top:1px solid color-mix(in srgb,var(--t) 22%,transparent);line-height:1.35}
+.txt li:before{content:"";position:absolute;left:3px;top:.98em;width:9px;height:9px;border-radius:50%;background:var(--am);box-shadow:0 0 0 1px #0003}
+.sente{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start}
+.sente svg,.sent svg{width:46px;height:46px;display:block}.sente b{display:block;font-size:1.02rem}.sente p{line-height:1.4}
+.mini{position:relative;background:#fff;border-radius:8px;overflow:hidden;width:100%;max-width:300px}
+.mini img{display:block;width:100%;height:auto}.mini i{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%)}
+/* briefing */
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:36px}
+.par div{border-top:2px solid var(--ink);padding:16px 0 26px}.par b{font:500 1.18rem/1.25 Unbounded,"Arial Rounded MT Bold",sans-serif;display:block;margin-bottom:6px}
+/* caminhos */
+.abas{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.abas button{min-height:46px;border-radius:40px;border:2px solid currentColor;background:none;padding:8px 20px;font-weight:700}
+.abas button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--k)}
+.rol{overflow-x:auto;background:#fff;border-radius:14px}.pl{position:relative;min-width:700px;max-width:max(700px,calc((100svh - 350px)*2.357));margin:auto}.pl img{display:block;width:100%;height:auto}.pl svg{position:absolute;inset:0;width:100%;height:100%}
+.pl a{position:absolute;transform:translate(-50%,-50%);background:#1f2125;color:#fff;border:2px solid #fff;border-radius:22px;padding:8px 13px;font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap}.pl a:hover{background:var(--pink)}
+#dizer{margin-top:16px;font-size:1.12rem;min-height:3.2em;max-width:70ch}
+#caminhos{padding-block:clamp(28px,4vw,48px)}#caminhos .abas{margin:18px 0 12px}#caminhos #dizer{margin:0 0 12px;min-height:1.6em}#pt{max-width:max(700px,calc((100svh - 300px)*2.357))}
+/* sentidos */
+.sent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:40px}.sent h3{font-size:1.2rem;margin:12px 0 6px}
+/* lanche */
+.passos{display:grid;gap:clamp(56px,9vw,120px);margin:clamp(34px,5vw,64px) 0 0;padding:0;list-style:none}
+.passos li{max-width:calc((100svh - var(--rail) - 130px)*1.7917);width:100%;margin:0 auto}.passos img{display:block;width:100%;height:auto;border-radius:14px;transform:scale(var(--z,1));transform-origin:50% 100%;will-change:transform}.passos b{display:block;margin-top:16px;font:500 clamp(1.4rem,3vw,2.2rem)/1.15 Unbounded,"Arial Rounded MT Bold",sans-serif}.passos span{display:block;font-size:1.08rem;margin-top:4px}
+.leg{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px}.leg li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;line-height:1.4}.leg svg{width:34px;height:34px}.leg b{display:block}
+/* materiais */
+.mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin-top:36px}.mat div{aspect-ratio:4/3;border-radius:10px;margin-bottom:10px}.mat b{display:block}.mat p{line-height:1.4;font-size:1rem}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 64px}
+.lista{list-style:none;margin:20px 0 0;padding:0}.lista li{padding:11px 0 11px 34px;border-top:1px solid #0003;position:relative}.lista svg{position:absolute;left:0;top:13px;width:21px;height:21px}
+.num{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:22px}.num b{font:500 1.7rem/1.1 Unbounded,"Arial Rounded MT Bold",sans-serif;display:block}
+.fonte{font-size:.92rem;line-height:1.5}.fonte a{color:inherit}
+#fim h2{max-width:20ch}#fim .fonte{margin-top:36px;color:#d6d4cf}
+/* trilho */
+#rail{position:fixed;left:0;right:0;bottom:0;height:var(--rail);z-index:9;background:#17191c;color:#fff;display:flex;align-items:center;gap:10px;padding:0 10px}
+#rail button{width:46px;height:44px;border:0;border-radius:10px;background:#33373d;font-size:1.4rem;line-height:1;flex:none}#rail svg{flex:1;height:36px}
+#rail [data-i]{cursor:pointer}
+@media screen and (max-width:1000px){.palco,.cena.d .palco{position:relative;inset:auto;aspect-ratio:1376/768}.palco.alto,.cena.d .palco.alto{aspect-ratio:auto;height:min(125vw,66svh)}.cena,.txt{min-height:0}.txt,.cena.d .txt{width:auto;margin:0;padding:24px 20px 34px;max-width:720px}.palco:has(button){overflow:visible;margin-bottom:58px}.cena .ctl,.cena.d .ctl{left:20px;bottom:-56px}.cena{border-bottom:1px solid #0002}
+.sent{grid-template-columns:repeat(2,minmax(0,1fr))}.mat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:640px){body{font-size:16px}.par,.duas{grid-template-columns:minmax(0,1fr)}.sent{gap:26px 20px}.leg{grid-template-columns:minmax(0,1fr)}#caminhos,[data-s="O caminho do lanche"]{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palco video{transition:none}}
+#placas .palco img{object-fit:contain;background:#1b1d20}
+@media print{@page{size:1440px 810px;margin:0}:root{--rail:0px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{scroll-behavior:auto}#rail,.ctl,.palco video,#capa>video,.bt,.abas{display:none!important}
+body{padding:0}#capa,.cena,.cena .txt{height:810px;min-height:0;break-after:page;break-inside:avoid}.cena .txt{break-after:auto}.band{min-height:810px;padding:44px 80px;break-after:page;break-inside:avoid;display:flex;flex-direction:column;justify-content:center}.in{width:100%}#fim{break-after:auto}
+.cena{overflow:hidden}.sent{margin-top:28px;gap:24px 44px}.sent svg{width:40px;height:40px}.par{margin-top:24px}.par div{padding:10px 0 14px}#capa>div{background:#15171a;padding:26px 80px}.mat{margin-top:22px;gap:14px 18px}.mat div{aspect-ratio:16/9}#caminhos #dizer{display:none}.passos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;max-width:1010px;margin-top:20px}.passos img{transform:none}.passos b{font-size:1.15rem;margin-top:8px}.passos span{font-size:.95rem}.rol{overflow:visible}#caminhos .pl{max-width:1000px}}
+</style>
+</head>
+<body>
+<header id="capa" data-s="Capa">
+<img src="img/03.jpg" alt="Fachada nova da PAC Lanches, com o letreiro iluminado sobre a tela metálica e o portal grafite">
+<div><h1>PAC Lanches, caminho livre</h1><p>Caderno de apresentação preparado para Hugberto, com tudo que combinamos na revisão. Da calçada ao mezanino, veja como a casa nova vai funcionar.</p><button class="bt" id="ir">Entrar no projeto</button></div>
+</header>
+<main>
+<section class="band cl" data-s="Tudo no seu lugar"><div class="in"><h2>Tudo no seu lugar</h2><p class="lead">Cada espaço nasce com uma função bem definida. Quando a ordem aparece no ambiente, o corpo entende sozinho para onde ir e o trabalho flui.</p>
+<div class="par" id="par"></div></div></section>
+
+<section class="band am" data-s="Três caminhos" id="caminhos"><div class="in"><h2>Três caminhos que não se cruzam</h2><p class="lead">No jogo, vence quem conhece o labirinto. Aqui, equipe, cliente e motoboy têm cada um o seu espaço, e a cozinha fica livre para produzir.</p>
+<div class="abas" id="abas"></div>
+<p id="dizer" aria-live="polite"></p><div class="rol"><div class="pl"><img src="img/planta_terreo.jpg" width="1900" height="806" alt="Planta humanizada do térreo com os caminhos da equipe, do cliente e do motoboy"><svg id="cam" viewBox="0 0 1584 672" aria-hidden="true"></svg></div></div><ul class="leg" id="leg"></ul>
+</div></section>
+
+<section class="band" data-s="Os sentidos"><div class="in"><h2>Um lugar que se entende com o corpo inteiro</h2><p class="lead">Neuroarquitetura é projetar pensando em como o espaço chega até as pessoas. Antes de ler uma placa, a gente já viu a luz, sentiu o calor, ouviu o ritmo e percebeu o cheiro.</p><div class="sent" id="sent"></div></div></section>
+
+<div id="c1"></div>
+
+<section class="band am" data-s="O caminho do lanche"><div class="in"><h2>O lanche anda sempre para a frente</h2><p class="lead">Da pia à mão do motoboy, cada etapa entrega para a seguinte, sempre no mesmo sentido.</p><ol class="passos" id="passos"></ol></div></section>
+
+<div id="c2"></div>
+
+<section class="band cl" data-s="Plantas"><div class="in"><h2>O projeto inteiro, visto de cima</h2><p class="lead">Toque em um ambiente para voltar a ele.</p>
+<h3 style="margin:34px 0 12px">Térreo</h3><div class="rol" style="border:1px solid #0002"><div class="pl" id="pt"><img src="img/planta_terreo.jpg" width="1900" height="806" alt="Planta humanizada do térreo"></div></div>
+</div></section>
+<section class="band cl" data-s="Mezanino" style="padding-top:0"><div class="in"><h3 style="margin:0 0 12px">Mezanino</h3><div class="rol" style="border:1px solid #0002"><div class="pl" id="pm" style="max-width:980px;margin:auto"><img src="img/planta_mezanino.jpg" width="1376" height="768" alt="Planta humanizada do mezanino"></div></div>
+<div class="num"><p><b>96,57 m²</b>térreo</p><p><b>42,13 m²</b>mezanino</p><p><b>24,87 m²</b>deck</p></div></div></section>
+
+<section class="band" data-s="Materiais"><div class="in"><h2>Materiais que contam a mesma história</h2><p class="lead">Do lado da rua, grafite e madeira acolhem. Do lado da cozinha, branco e inox mostram limpeza.</p><div class="mat" id="mat"></div></div></section>
+
+<section class="band cl" data-s="O que fica e o que é novo"><div class="in duas"><div><h2>O que a gente aproveita</h2><ul class="lista" id="fica"></ul></div><div><h2>O que nasce novo</h2><ul class="lista" id="novo"></ul></div></div></section>
+
+<section class="band am" data-s="Você pediu"><div class="in"><h2>Você pediu. Está no projeto.</h2><div class="duas"><ul class="lista" id="p1"></ul><ul class="lista" id="p2"></ul></div></div></section>
+
+<section class="band" data-s="Próximos passos" id="fim"><div class="in"><div class="duas"><div><h2>Hora de pedir os orçamentos</h2><p class="lead">O pré-orçamento já está separado em 16 pacotes, cada um pronto para o seu fornecedor. Enquanto as propostas chegam, cada responsável técnico define a sua parte.</p></div>
+<ul class="lista" id="prox" style="margin-top:0"></ul></div>
+<p class="fonte"><b>Projeto:</b> Habitat Arquitetura. Alice Manhanini Paschoal, CAU A183680-3, e Dayane Ferreira Daloz, CAU A248548-6.<br>As caminhadas são o próprio modelo 3D. As imagens realistas são ilustrativas e pequenos detalhes podem variar em relação ao projeto. As medidas serão conferidas no local.</p>
+<p class="fonte" style="margin-top:14px"><b>Base da neuroarquitetura:</b> Spence (2020), <a href="https://doi.org/10.1186/s41235-020-00243-4">Senses of place: architectural design for the multisensory mind</a>. Wu e Wang (2015), <a href="https://www.jstage.jst.go.jp/article/ijae/14/1/14_19/_article">efeitos da cor da luz LED em um restaurante</a>. Meyers-Levy e Zhu (2007), <a href="https://econpapers.repec.org/RePEc:oup:jconrs:v:34:y:2007:i:2:p:174-186">a influência da altura do teto</a>. Os estudos indicam tendências, não garantias.</p></div></section>
+</main>
+<nav id="rail" aria-label="Andar pela apresentação"><button id="ant" aria-label="Anterior">‹</button><svg id="tri" aria-hidden="true"></svg><button id="prx" aria-label="Próximo">›</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pac=(r,o)=>{const a=o*Math.PI/180,x=(r*Math.cos(a)).toFixed(2),y=(r*Math.sin(a)).toFixed(2);return `M0 0L${x} ${-y}A${r} ${r} 0 1 0 ${x} ${y}Z`};
+const fan=(c,s=1)=>`<g transform="scale(${s}) translate(-10 -10)"><path fill="${c}" d="M0 20V9a10 10 0 0 1 20 0v11l-3.4-3-3.3 3-3.3-3-3.3 3-3.3-3z"/><circle cx="6" cy="8" r="2.6" fill="#fff"/><circle cx="14" cy="8" r="2.6" fill="#fff"/><circle cx="7" cy="8" r="1.2" fill="#222"/><circle cx="15" cy="8" r="1.2" fill="#222"/></g>`;
+// ícones dos sentidos
+const ic=d=>`<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#ffcf1a"/><g fill="none" stroke="#1f2125" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const I={Visão:ic('<path d="M9 23c8-11 20-11 28 0-8 11-20 11-28 0z"/><circle cx="23" cy="23" r="4.6" fill="#1f2125"/>'),
+Audição:ic('<path d="M16 20a8 8 0 1 1 15 4c-2 3.500-5 4-5 8a4.500 4.500 0 0 1-8.500 2"/><path d="M20.500 20.500a3.500 3.500 0 1 1 6 2.500"/>'),
+Tato:ic('<path d="M16 36c-3-4-6-7-6-9 0-2 3-2 5 1V14a2 2 0 0 1 4.500 0v8-11a2 2 0 0 1 4.500 0v11-9a2 2 0 0 1 4.500 0v10-6a2 2 0 0 1 4.500 0v11c0 4-2 6-3 8z"/>'),
+Olfato:ic('<path d="M25 9c0 8-9 13-9 19 0 4 4 5 6 3 1 3 6 3 7-1"/><path d="M34 14c-3 3 3 5 0 8s3 5 0 8"/>'),
+Paladar:ic('<path d="M11 20a12 9 0 0 1 24 0zM11 27h24M12 32h22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4zM10 23.500c3 2.500 5-1 8 1s5-1 8 1 5-1 9-1"/>'),
+Corpo:ic('<circle cx="25" cy="11" r="3.400"/><path d="M24 17l-3 9 6 4 2 7M21 26l-3 5-6 3M23 18l-7 4-1 5M25 19l4 4 6-1"/>')};
+// cenas: [chave, lado, título, texto, itens, sentido, frase, imagem, vídeo, vídeo com pessoas, planta, pino x%, pino y%, extras]
+const E='--g:#2c2f34;--t:#fff',K='--g:#fbfaf7;--t:#1f2125',M='--g:#a84b2a;--t:#fff';
+const C1=[
+['fachada','','Uma fachada com personalidade','O Pac-Man come as luzes, uma a uma, até chegar aos fantasmas, e a rua reconhece a PAC de longe. O vidro que já existe fica atrás da tela de moedinhas, com o letreiro iluminado. Embaixo, o pórtico em ACM grafite marca e protege a entrada.',['Letreiro iluminado sobre a tela metálica','Pac-Man seguindo as luzes até os fantasmas','Pórtico em ACM'],'Visão','O amarelo sobre o grafite cria contraste e tende a ser percebido antes de o nome ser lido.','01','P1','',0,3.3,54],
+['porta','d','A casa fecha com a mesma elegância','A porta de enrolar fica guardada dentro do pórtico e some quando a loja abre. Fechada, a lâmina microperfurada protege a frente e deixa ver a luz de dentro. Na lateral esquerda, uma passagem própria dá acesso à equipe.',['Porta microperfurada em grafite','Passagem lateral com fechadura','Abertura por motor e também por corrente'],'Visão','A mesma cor do pórtico faz a porta parecer parte da fachada, aberta ou fechada.','PF','','',0,18.8,54],['placas','','Três luzes, três caminhos','As plaquinhas de neon mostram, já da calçada, por onde cada um entra. Vermelho para a equipe, amarelo para a retirada e azul para o motoboy, sempre com os personagens da casa.',['Acesso restrito, com o fantasma','Retirada, com o Pac-Man','Motoboy, com a moto'],'Visão','Cor e símbolo chegam antes da leitura e ajudam cada pessoa a encontrar o seu caminho.','04','','',0,16.7,54],['deck','d','Esperar também é parte da entrega','No deck, os bancos em concreto dão lugar para o motoboy sentar enquanto o pedido sai. O formato é o do próprio jogo.',['Bancos em concreto','Deck em madeira de 24,87 m²','Guarda-corpo na lateral'],'Tato','A madeira sob os pés e o concreto firme fazem a espera ter lugar certo. O corpo entende que pode parar ali.','02','','',0,10.2,62.1,1,'50% 100%'],
+['retirada','','Primeiro os olhos comem','No centro fica o caixa, onde o cliente retira o lanche. Duas telas mostram os lanches da casa e a vitrine expõe os doces na altura do olhar de quem espera.',['Duas TVs para propaganda e cardápio','Vitrine iluminada de doces e trufas','Balcão de pedra com luz na borda'],'Paladar','Foto real, luz quente e doce à vista ajudam a abrir o apetite antes do pedido.','06','P2','',0,16.2,57],
+['caixa','d','O caixa conversa com os dois lados','Quem atende fica de frente para a rua e entra direto pelo corredor da equipe, por um acesso só seu. Uma abertura na parede liga o caixa à cozinha.',['Dois postos de trabalho','Acesso próprio pelo corredor da equipe','Passagem direta para a cozinha'],'Corpo','Tudo ao alcance do braço. O gesto fica curto e o turno, mais leve.','24','','',0,25.7,56],
+['motoboy','','O motoboy chega, pega e sai','Do outro lado do balcão existe um corredor só para eles. No fim, a janela entrega o pedido vindo direto da expedição.',['Passagem separada do cliente','Janela de entrega ligada à expedição','Mesma linguagem da fachada'],'Corpo','O corredor tem um único destino, e as linhas de luz no teto apontam para ele. O próprio espaço mostra o caminho.','17','PM','',0,23.6,77.3],
+['apoio','d','Um cuidado para quem está na rua','Antes de voltar para a moto, uma pia para lavar as mãos e água para beber. É uma estrutura pequena que diz muito sobre a casa.',['Pia para lavar as mãos','Bebedouro','Ducha para facilitar a limpeza'],'Tato','Água fresca e mãos limpas. O corpo desacelera e o cuidado da casa fica na memória.','18','','',0,21.8,71.2,0,'62% 50%'],
+['equipe','','A equipe entra por uma porta só dela','A porta se mistura ao revestimento da fachada. Dentro, a rotina segue uma ordem natural: bater o ponto, lavar as mãos e só então entrar no salão.',['Relógio de ponto biométrico','Lavatório com saboneteira e papeleira','Acesso ao caixa e ao salão de preparo'],'Corpo','Quando os gestos aparecem na ordem certa, o hábito se forma com naturalidade.','16','PE','',0,26.1,30.1],
+['salao','d','Um salão claro, feito para produzir','Aqui ficam todas as estações do lanche, em ilhas paralelas. Na lateral, as cubas lavam os alimentos e o balcão refrigerado deixa os insumos perto da mão.',['Quatro cubas sobre armário em inox','Balcão refrigerado de 3,20 m','Ilhas de inox com prateleiras','Duchas na parede para a limpeza do dia'],'Visão','Paredes claras e luz uniforme ajudam a enxergar bem cada alimento e cada pedido. Na frente, o teto mais alto tende a dar sensação de amplitude.','07','P3','',0,47.7,37.7]];
+const C2=[
+['coccao','','O calor fica onde ele nasce','As chapas trabalham sob as coifas, com o banho-maria ao lado para receber a carne pronta. O forro já foi pensado com os recortes e as distâncias que as coifas pedem.',['Duas frentes de chapa','Cinco cubas de banho-maria','Duas coifas de inox de 3,99 m, uma sobre cada linha'],'Olfato','A coifa capta o vapor logo na origem. A intenção é uma equipe confortável e uma loja com cheiro de lanche feito na hora.','11','P5','',0,65.8,61.1],
+['montagem','d','Tudo à vista, na ordem do lanche','Os ingredientes ficam em linha na bancada. Quem monta olha, pega e passa adiante, com a chapa de um lado e o embrulho do outro.',['Bancada de montagem de 4,01 m','Ingredientes em sequência','Três telas para acompanhar os pedidos'],'Visão','O olhar encontra tudo na mesma ordem, sempre. A sequência visual ajuda a manter o ritmo e a precisão na hora do pico.','29','P4','',0,50.5,60.1],
+['expedicao','','O lanche sai quente','Depois do embrulho, o pedido espera sob as lâmpadas térmicas até a rota fechar. A bancada da expedição encosta na janela do motoboy.',['Duas ilhas de embrulho','Lâmpadas térmicas sobre as bancadas','Bancada de passagem para os motoboys'],'Tato','O calor que o cliente sente ao abrir a sacola começa a ser cuidado aqui.','10','','',0,33,74.3],
+['whats','d','Duas pessoas só para o WhatsApp','Um posto duplo, no coração da operação. O pedido entra, a cozinha vê e a expedição está ao lado.',['Dois lugares com computador','Refrigeração vertical ao lado','Tela na parede e abertura para o caixa'],'Audição','Um canto próprio, perto de quem despacha: fica mais fácil ouvir, combinar e responder com calma.','19','','',0,33.5,44.8],
+['limpeza','','A louça tem a cozinha dela','Atrás do salão, uma cozinha funcional cuida da lavagem e do pré-preparo, com duas pias grandes e fundas. Os freezers ficam aqui, perto de quem abastece.',['Bancada de pedra com duas pias fundas','Freezers e refrigeradores verticais','Duchas para lavar piso e parede'],'Olfato','Com um ambiente só para a lavagem, o salão tende a ficar fresco e o aroma que aparece é o do lanche.','13','P6','',0,82.1,51.9],
+['gas','d','O gás tem um espaço só dele','A cozinha trabalha com força total. Na lateral, junto à claraboia, os cilindros P45 têm um espaço próprio, separado da produção.',['Cinco cilindros P45 no estudo','Espaço separado da produção','Luz natural pela claraboia'],'Corpo','O que é técnico tem endereço certo, e a equipe circula com tranquilidade.','20','','',0,80.4,26.5],
+['escada','','Subir com segurança','A escada leva a equipe da cozinha de limpeza ao mezanino, com corrimão contínuo dos dois lados e guarda-corpo no lado aberto. Um patamar no meio do caminho torna a subida mais confortável.',['Corrimão dos dois lados','Guarda-corpo com barras verticais','Patamar para descansar no meio'],'Tato','A mão encontra apoio do primeiro ao último degrau, e o corpo sobe com confiança.','26','P9','',0,80.4,78.3],['copa','d','Subindo, a equipe encontra a casa dela','No mezanino, a copa tem geladeira, bancada com cuba e um segundo ponto de água que ajuda na limpeza. O armário tem 16 portas com chave, para cada um guardar o que é seu.',['Armário com 16 chaves','Geladeira','Bancada de pedra com cuba e apoio de limpeza'],'Tato','Barro do cobogó, pedra e luz filtrada trazem uma sensação acolhedora.','15','P7','',1,12,47.1],
+['refeitorio','','Uma pausa de verdade','Mesa para comer sentado, com calma e boa companhia. O cobogó de cerâmica desenha a luz e deixa o ar passar.',['Mesa para quatro pessoas','Forro de PVC mantido','Cobogó de cerâmica'],'Audição','Um andar acima da produção, o ambiente fica mais sereno e a conversa ganha espaço.','14','P8','',1,24.5,40.1,1,'50% 80%'],
+['banho','d','Terminar o turno de banho tomado','São dois banheiros completos, com chuveiro, para a equipe trocar de roupa e ir embora renovada.',['Dois banheiros com chuveiro','Bancada de pedra e espelho','Box de vidro'],'Tato','A água marca o fim do trabalho. É uma transição simples entre a cozinha e a vida lá fora.','22','','',1,20.9,79.8],
+['estoque','','Estoque para respirar o mês','Um salão inteiro de prateleiras para embalagens e secos. Tudo à vista, fácil de achar, de contar e de repor.',['Dez módulos de estantes','Corredores entre as prateleiras','Ventilação pelo cobogó'],'Visão','Ordem à vista tende a acalmar: quando cada coisa tem lugar, a atenção vai para o que importa.','21','','',1,45.9,70.4],
+['tecnica','d','Os bastidores também foram pensados','Ao lado do estoque, a caixa d’água e o apoio de limpeza, com tanque para lavar os panos e lugar para pendurar vassoura e rodo.',['Caixas d’água','Tanque e DML','Material de limpeza fora do chão'],'Corpo','Tudo pendurado e acessível: limpar vira parte natural da rotina.','23','','',1,80.3,51.8]];
+const cena=(c,i)=>{const [k,l,t,p,li,s,f,im,v,g,fl,x,y,alto,op]=c;return `<section class="cena ${l}" id="${k}" data-s="${t}" style="${fl?M:['fachada','porta','placas','deck','retirada','caixa','motoboy','apoio'].includes(k)?E:K}">
+<div class="palco ${alto?'alto':''}" ${op?`style="--op:${op}"`:''} data-v="${v}" data-g="${g}"><img src="img/${im}.jpg" alt="${t}" ${i?'loading="lazy"':''}><div class="ctl"></div></div>
+<div class="txt"><h2>${t}</h2><p>${p}</p><ul>${li.map(q=>`<li>${q}</li>`).join('')}</ul><div class="sente">${I[s]}<p><b>${s}</b>${f}</p></div>
+<div class="mini"><img src="img/${fl?'planta_mezanino':'planta_terreo'}.jpg" alt="Onde fica na planta" loading="lazy"><i style="left:${x}%;top:${y}%"><svg viewBox="-20 -20 40 40"><path d="${pac(17,34)}" fill="#ffcf1a" stroke="#1f2125" stroke-width="4"/></svg></i></div></div></section>`};
+$('c1').innerHTML=C1.map(cena).join('');$('c2').innerHTML=C2.map(cena).join('');
+// textos em lista
+$('par').innerHTML=[['Um lugar para cada etapa','Bancadas em ilha, cada uma com a sua função, da pia à entrega.'],['Caminhos livres','Equipe, cliente e motoboy têm cada um a sua entrada.'],['Tudo ao alcance da mão','As estações seguem a ordem do lanche, uma ao lado da outra.'],['Conforto para quem cozinha','Coifas sobre as chapas e um forro já preparado para recebê-las.'],['Entrega que flui','Bancada própria, lâmpadas térmicas e janela direta para o motoboy.'],['Estoque amplo e à vista','Um salão inteiro no mezanino e refrigeração perto de quem usa.']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+$('sent').innerHTML=[['Visão','Contraste na fachada para ser lembrado. Luz clara e uniforme na cozinha para enxergar bem.'],['Audição','Um canto próprio para o WhatsApp e um refeitório sereno, um andar acima da produção.'],['Tato','Madeira, concreto e barro onde se espera e descansa. Inox e pedra onde se lava e produz.'],['Olfato','Vapor captado logo na chapa e um ambiente só para a lavagem. No ar, cheiro de lanche.'],['Paladar','Fotos reais dos lanches e vitrine de doces iluminada, bem na hora da escolha.'],['Corpo','Caminhos curtos, que mostram sozinhos para onde ir.']].map(a=>`<div>${I[a[0]]}<h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+$('passos').innerHTML=[['Lavar','As cubas em linha, na lateral do salão, deixam tudo fresco e pronto.','07'],['Passar','As chapas trabalham sob as coifas.','11'],['Aquecer','O banho-maria recebe a carne ao lado da chapa.','29'],['Montar','Os ingredientes ficam em linha, na ordem do lanche.','12'],['Embrulhar','Duas ilhas acompanham o ritmo do pico.','08'],['Entregar','Da lâmpada térmica direto para a janela do motoboy.','17']].map(a=>`<li><img src="img/${a[2]}.jpg" width="1376" height="768" loading="lazy" alt="${a[0]}: ${a[1]}"><b>${a[0]}</b><span>${a[1]}</span></li>`).join('');
+$('mat').innerHTML=[['ACM grafite','No pórtico. Protege a fachada e dá fundo escuro para as cores da marca.','05','1400%','23% 1%'],['Cerâmica em relevo','No atendimento. A luz rasante revela a textura e convida ao toque.','05','500%','77% 18%'],['Madeira do deck','Aquece a chegada e avisa ao pé que a espera é ali.','05','688%','8% 100%'],['Concreto','Nos bancos. Firme, durável e com o formato do jogo.','05','560%','74% 100%'],['Azulejo branco','Até o teto na cozinha. Reflete a luz e deixa o ambiente claro e fresco.','13','500%','18% 10%'],['Inox','Nas ilhas e coifas. Liso, resistente e fácil de higienizar.','11','700%','41% 6%'],['Pedra preta','Nas pias e bancadas de apoio. Une a frente, a cozinha e o mezanino.','18','620%','62% 58%'],['Cobogó de cerâmica','No mezanino. Filtra a luz e deixa o ar circular.','15','500%','14% 11%']].map(a=>`<article><div style="background:url(img/${a[2]}.jpg) ${a[4]}/${a[3]}"></div><b>${a[0]}</b><p>${a[1]}</p></article>`).join('');
+const ok='<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="'+pac(16,34)+'" fill="#ffcf1a" stroke="#1f2125" stroke-width="3"/></svg>';
+const ls=(id,a)=>$(id).innerHTML=a.map(t=>`<li>${ok}${t}</li>`).join('');
+ls('fica',['Forro de PVC: a ideia é manter','Vidro da fachada: vira o fundo da tela de moedinhas']);
+ls('novo',['Fachada com tela, letreiro iluminado e pórtico em ACM','Porta de enrolar microperfurada, guardada no pórtico','Plaquinhas de neon para equipe, retirada e motoboy','Escada com corrimão dos dois lados','Balcão de retirada, vitrine e telas','Entrada da equipe e passagem dos motoboys','Salão de preparo, bancadas de inox e coifas','Cozinha de limpeza e infraestrutura de gás','Mezanino com copa, refeitório, banheiros e estoque']);
+ls('p1',['Relógio de ponto na entrada da equipe','Pia logo na chegada da cozinha','Bebedouro','Luz térmica sobre as bancadas','Janela de despacho para o motoboy','Dois postos fixos para o WhatsApp','Plaquinhas de neon nas três entradas']);
+ls('p2',['Banco no deck para a espera','Azulejo até o teto','Refeitório para os funcionários','Armários individuais com chave','Local para banho','Balcão com vitrine de trufas','Porta de enrolar com passagem lateral']);
+ls('prox',['Gás: posição e quantidade de cilindros com o engenheiro e os Bombeiros','Exaustão: motor, dutos e saída das coifas','Estrutura do mezanino, da escada e das caixas d’água','Acessibilidade e exigências da Vigilância Sanitária','Congelados: câmara fria ou freezers, conforme o seu volume','Elétrica, hidráulica e desenho final de cada bancada']);
+$('fim').querySelectorAll('.lista li').forEach(l=>l.style.borderColor='#fff4');
+// três caminhos
+const W=[{n:'Equipe',c:'#1f2125',k:'#fff',d:'Entra pela porta da esquerda, bate o ponto, lava as mãos e segue para o caixa, para o salão ou para o mezanino.',p:[[66,216],[496,206],[552,252],[1205,252],[1246,294]]},{n:'Cliente',c:'#c9338f',k:'#fff',d:'Chega pelo deck, escolhe olhando as telas e a vitrine, e retira no balcão do centro, com tudo acontecendo bem à sua frente.',p:[[66,315],[298,315]]},{n:'Motoboy',c:'#2f6fd0',k:'#fff',d:'Vai direto pela direita, retira o pedido na janela da expedição e sai. No caminho, tem pia e bebedouro.',p:[[66,527],[435,527]]}];
+let raf=0;const svg=$('cam');
+function path(on){cancelAnimationFrame(raf);svg.innerHTML=W.map((w,i)=>`<polyline points="${w.p.map(q=>q.join()).join(' ')}" fill="none" stroke="${w.c}" stroke-width="${on===i||on<0?11:4}" stroke-dasharray="0.1 24" stroke-linecap="round" opacity="${on===i||on<0?1:.3}"/>`).join('')+W.map((w,i)=>`<g id="b${i}" opacity="${on===i||on<0?1:.3}">${i?fan(['','#ef7fbf','#2f8fd0'][i],2.5):`<path d="${pac(26,32)}" fill="#ffcf1a" stroke="#1f2125" stroke-width="4"/>`}</g>`).join('');
+$('abas').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===on));
+$('dizer').textContent=on<0?'Toque em um nome para acompanhar o caminho.':W[on].d;
+const L=W.map(w=>w.p.map((q,i)=>i?Math.hypot(q[0]-w.p[i-1][0],q[1]-w.p[i-1][1]):0));
+const put=t=>W.forEach((w,i)=>{const tot=L[i].reduce((a,b)=>a+b,0);let d=tot*t,j=1;while(j<w.p.length-1&&d>L[i][j])d-=L[i][j++];const a=w.p[j-1],b=w.p[j],u=Math.min(1,d/L[i][j]);svg.querySelector('#b'+i).setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*u} ${a[1]+(b[1]-a[1])*u})`)});
+if(reduce){put(1);return}let t0;const T=on===0?5200:3600;const st=t=>{t0??=t;const q=Math.min(1,(t-t0)/T);put(q);if(q<1)raf=requestAnimationFrame(st)};put(0);raf=requestAnimationFrame(st)}
+$('abas').innerHTML=['Todos',...W.map(w=>w.n)].map((n,i)=>`<button style="--c:${i?W[i-1].c:'#1f2125'};--k:#fff">${n}</button>`).join('');
+$('abas').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>path(i-1));path(-1);
+$('leg').innerHTML=[['Equipe','Porta da esquerda, revestida como a parede. Ponto, pia e cozinha.'],['Cliente','Deck, telas, vitrine e balcão, bem no centro.'],['Motoboy','Passagem da direita. Janela de entrega, pia e bebedouro.']].map((a,i)=>`<li><svg viewBox="-30 -30 60 60" aria-hidden="true">${i?fan(W[i].c,2.5):`<path d="${pac(26,32)}" fill="${W[0].c}"/>`}</svg><p><b>${a[0]}</b>${a[1]}</p></li>`).join('');
+// etapas do lanche: a imagem inteira cresce conforme chega ao centro da tela
+const G=[...$('passos').querySelectorAll('li')],cresce=()=>G.forEach(l=>{const r=l.getBoundingClientRect(),q=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.8)));l.firstElementChild.style.setProperty('--z',(.5+.5*q).toFixed(3))});
+if(!reduce){addEventListener('scroll',cresce,{passive:true});addEventListener('resize',cresce);cresce()}
+// plantas com atalhos
+const at=(id,a)=>a.forEach(([k,n,x,y])=>{const e=document.createElement('a');e.href='#'+k;e.textContent=n;e.style.left=x+'%';e.style.top=y+'%';$(id).appendChild(e)});
+at('pt',[['deck','Deck',8.9,46.9],['equipe','Equipe',25.7,28.6],['retirada','Caixa',24.4,54],['motoboy','Motoboys',23.6,77.3],['whats','WhatsApp',33,43.8],['expedicao','Expedição',33.9,79.3],['montagem','Montagem',50.5,60.1],['coccao','Cocção',60.6,60.1],['limpeza','Limpeza',82.1,46.9],['gas','Gás',80.4,27.6],['escada','Escada',80,76.3]]);
+at('pm',[['copa','Copa',9.4,53.6],['refeitorio','Refeitório',24.5,63],['banho','Banheiros',20.6,79.8],['estoque','Estoque',45.4,51.8],['tecnica','Área técnica',80.3,60.2]]);
+// vídeos: tocam uma vez ao chegar e se dissolvem na imagem realista
+function tocar(p,src,loop){p.querySelectorAll('video').forEach(v=>v.remove());const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=loop;v.src=`video/${src}.mp4`;v.setAttribute('aria-label',p.querySelector('img').alt);v.onended=()=>{v.classList.add('fim');setTimeout(()=>v.remove(),1200)};v.onerror=()=>v.remove();p.insertBefore(v,p.querySelector('.ctl'));v.play().catch(()=>v.remove())}
+document.querySelectorAll('.palco').forEach(p=>{const c=p.querySelector('.ctl'),{v,g}=p.dataset,b=(t,k,f)=>{const e=document.createElement('button');e.textContent=t;e.className=k;e.onclick=f;c.appendChild(e)};if(v)b('Rever caminhada','',()=>tocar(p,v,false));if(g)b('Ver em movimento','gente',()=>tocar(p,g,true))});
+const vis=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;if(e.isIntersecting){if(p.dataset.v&&!p.dataset.ok&&!reduce){p.dataset.ok=1;tocar(p,p.dataset.v,false)}}else p.querySelectorAll('video').forEach(v=>v.remove())}),{threshold:.55});
+document.querySelectorAll('.palco').forEach(p=>vis.observe(p));
+
+let viu=false;const ca=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!viu){viu=true;path(-1)}},{threshold:.4});ca.observe(svg);
+// trilho do Pac-Man
+const S=[...document.querySelectorAll('[data-s]')],tri=$('tri');let cur=0;
+function rail(){const w=tri.clientWidth||300,n=S.length,x=i=>16+i*(w-32)/(n-1);tri.innerHTML=S.map((s,i)=>i>cur?(i===n-1?`<g transform="translate(${x(i)} 18)">${fan('#ef7fbf',.85)}</g>`:`<circle cx="${x(i)}" cy="18" r="2.800" fill="#ffe9b8"/>`):'').join('')+`<path d="${pac(12,34)}" fill="#ffcf1a" transform="translate(${x(cur)} 18)"/>`+S.map((s,i)=>`<rect data-i="${i}" x="${x(i)-(w/n)/2}" y="0" width="${w/n}" height="36" fill="transparent"><title>${s.dataset.s}</title></rect>`).join('');$('ant').disabled=!cur;$('prx').disabled=cur===n-1}
+const go=i=>S[Math.max(0,Math.min(S.length-1,i))].scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+const pos=()=>{const m=innerHeight*.4;let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=m)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=S.length-1;if(k!==cur||!tri.firstChild){cur=k;rail()}};
+addEventListener('scroll',pos,{passive:true});const ro=new ResizeObserver(rail);ro.observe(tri);pos();
+$('ant').onclick=()=>go(cur-1);$('prx').onclick=$('ir').onclick=()=>go(cur+1);tri.onclick=e=>e.target.dataset.i&&go(+e.target.dataset.i);
+addEventListener('keydown',e=>{const k={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(k&&!e.target.closest('video')){e.preventDefault();go(cur+k)}});
+addEventListener('beforeprint',()=>document.querySelectorAll('img').forEach(i=>i.loading='eager'));
+}
+</script>
+</body>
+</html>
