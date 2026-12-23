@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+*.bin
+*.pkl
+*.npy
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db

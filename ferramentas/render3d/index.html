@@ -1,0 +1,72 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="module">
+import * as THREE from './three.js';
+const W=window.innerWidth,H=window.innerHeight;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H); r.setPixelRatio(1); document.body.appendChild(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
+r.localClippingEnabled=false;
+const scene=new THREE.Scene();
+const ab=async f=>await (await fetch(f)).arrayBuffer();
+async function load(n){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(await ab(n+'.pos.bin')),3));
+  g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(await ab(n+'.col.bin')),4,true));
+  g.setAttribute('zr',new THREE.BufferAttribute(new Float32Array(await ab(n+'.zr.bin')),2));
+  g.computeVertexNormals(); return g;
+}
+const PARTS=await (await fetch('parts.json')).json();
+const mo=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+const mg=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,opacity:0.35});
+const techMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+const pocheMat=new THREE.ShaderMaterial({side:THREE.BackSide,clipping:true,
+  uniforms:{cut:{value:2.15},minTop:{value:-99},col:{value:new THREE.Color(0x1d1b19)}},
+  vertexShader:`#include <clipping_planes_pars_vertex>
+  attribute vec2 zr; varying float ok; uniform float cut; uniform float minTop;
+  void main(){ ok=(zr.x<cut && zr.y>cut && zr.y>minTop)?1.0:0.0;
+  #include <begin_vertex>
+  #include <project_vertex>
+  #include <clipping_planes_vertex>
+  }`,
+  fragmentShader:`#include <clipping_planes_pars_fragment>
+  varying float ok; uniform vec3 col;
+  void main(){
+  #include <clipping_planes_fragment>
+  if(ok<0.5) discard; gl_FragColor=vec4(col,1.0);
+  #include <colorspace_fragment>
+  }`});
+const meshes=[],poches=[],ctxs=[];
+for(const kind of ['opaque','ctx']) for(let i=0;i<PARTS[kind];i++){
+  const g=await load(kind+'_'+i); const m=new THREE.Mesh(g,mo); scene.add(m); meshes.push(m); if(kind=='ctx') ctxs.push(m);
+  const q=new THREE.Mesh(g,pocheMat); q.renderOrder=1; scene.add(q); poches.push(q); if(kind=='ctx') q.userData.ctx=1;
+}
+for(let i=0;i<PARTS.glass;i++){const m=new THREE.Mesh(await load('glass_'+i),mg); m.renderOrder=2; scene.add(m);}
+{const e=new Float32Array(await ab('edges.pos.bin'));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(e,3));
+window.edges=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x3a3530,transparent:true,opacity:0.55})); scene.add(window.edges);}
+scene.add(new THREE.HemisphereLight(0xfffaf2,0x8c847a,1.7));
+const d=new THREE.DirectionalLight(0xfff6ea,1.6); d.position.set(-4,7,10); scene.add(d);
+const d2=new THREE.DirectionalLight(0xfff4e0,0.5); d2.position.set(5,-4,3); scene.add(d2);
+const OFF=[44,8,0];
+window.shot=(c)=>{
+  edges.visible = c.edges!==false;
+  edges.material.opacity = c.edgeOpacity||0.55; edges.material.color.set(c.edgeColor||0x3a3530);
+  scene.background=new THREE.Color(c.bg||0xf4f1ec);
+  const pm=!!c.poche;
+  for(const q of poches) q.visible = pm && !(q.userData.ctx && c.ctxPoche===false);
+  pocheMat.uniforms.cut.value = c.clipZ ?? 99; pocheMat.uniforms.minTop.value = c.minTop ?? -99; pocheMat.uniforms.col.value.set(c.pocheColor||0x1d1b19);
+  for(const m of meshes) m.material = c.tech? techMat : mo;
+  for(const m of ctxs) m.visible = c.ctx!==false;
+  let cam;
+  if(c.ortho){const h=c.h/2,w=h*W/H; cam=new THREE.OrthographicCamera(-w,w,h,-h,0.01,200);}
+  else cam=new THREE.PerspectiveCamera(c.fov,W/H,0.05,400);
+  cam.up.set(...c.up); cam.position.set(c.eye[0]-OFF[0],c.eye[1]-OFF[1],c.eye[2]-OFF[2]);
+  cam.lookAt(c.tgt[0]-OFF[0],c.tgt[1]-OFF[1],c.tgt[2]-OFF[2]);
+  const P=[];
+  if(c.clipZ!=null) P.push(new THREE.Plane(new THREE.Vector3(0,0,-1), c.clipZ));
+  if(c.clipZmin!=null) P.push(new THREE.Plane(new THREE.Vector3(0,0,1), -c.clipZmin));
+  for(const q of (c.clip||[])) P.push(new THREE.Plane(new THREE.Vector3(q[0],q[1],q[2]), q[3]));
+  r.clippingPlanes=P;
+  r.render(scene,cam); return r.domElement.toDataURL('image/png');
+};
+window.ready=true;
+</script></body></html>
